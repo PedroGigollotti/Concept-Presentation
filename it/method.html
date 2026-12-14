@@ -529,7 +529,8 @@
       <a class="btn btn-solid" id="ctaMail" href="it/method.html#"></a>
       <span id="copyToast" style="margin-left:14px;font-size:13px;color:#7CD992;opacity:0;transition:opacity .3s ease;"></span>
     </div>
-    <p class="note reveal" style="margin-top:28px;" data-t="cta_name">Pedro Gigollotti · Fondatore e Direttore Accademico · San Paolo · Roma · Milano</p>
+    <p class="reveal d2" style="margin-top:22px;font-size:15px;"><a id="ctaTest" href="it/team.html#test" style="color:inherit;"><span data-t="test_q">Il tuo team risponderebbe giusto?</span> <b data-t="test_btn">Fai il test di 5 domande</b> <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="note reveal" style="margin-top:28px;" data-t="cta_name">Pedro Gigollotti · Fondatore e Direttore Accademico · San Paolo · Roma · Milano</p>
   </div>
 </section>
 
@@ -720,6 +721,7 @@ en:{
   cta_h2_a:"Now run it on", cta_h2_em:"your team", cta_h2_b:".",
   cta_p:"Everything you just did, I do live, with your people, on their actual emails and their actual calls. Forty five minutes, no charge, no obligation. I tell you exactly where they break down under pressure, and whether training is even worth your budget.",
   cta_btn:"Book the diagnostic call",
+  test_q:"Would your team get these right?", test_btn:"Take the 5-question test",
   cta_copied:"Email address copied",
   cta_name:"Pedro Gigollotti · Founder and Academic Director · São Paulo · Rome · Milano",
   mail_subject:"Diagnostic call",
@@ -857,6 +859,7 @@ pt:{
   cta_h2_a:"Agora rode isso com", cta_h2_em:"a sua equipe", cta_h2_b:".",
   cta_p:"Tudo o que você acabou de fazer, eu faço ao vivo, com a sua gente, sobre os e-mails e as calls reais deles. Quarenta e cinco minutos, sem custo, sem compromisso. Eu digo exatamente onde eles quebram sob pressão e se o treinamento vale ou não o seu orçamento.",
   cta_btn:"Agendar a sessão de diagnóstico",
+  test_q:"A sua equipe acertaria?", test_btn:"Fazer o teste de 5 perguntas",
   cta_copied:"E-mail copiado",
   cta_name:"Pedro Gigollotti · Fundador e Diretor Acadêmico · São Paulo · Roma · Milão",
   mail_subject:"Sessão de diagnóstico",
@@ -994,6 +997,7 @@ it:{
   cta_h2_a:"Ora provalo sul", cta_h2_em:"tuo team", cta_h2_b:".",
   cta_p:"Tutto quello che hai appena fatto, io lo faccio dal vivo, con le tue persone, sulle loro e-mail e sulle loro call reali. Quarantacinque minuti, senza costi, senza impegno. Ti dico esattamente dove cedono sotto pressione, e se la formazione valga davvero il tuo budget.",
   cta_btn:"Prenota la call diagnostica",
+  test_q:"Il tuo team risponderebbe giusto?", test_btn:"Fai il test di 5 domande",
   cta_copied:"Indirizzo e-mail copiato",
   cta_name:"Pedro Gigollotti · Fondatore e Direttore Accademico · San Paolo · Roma · Milano",
   mail_subject:"Call diagnostica",
@@ -1081,19 +1085,30 @@ function applyLang(l){
   var navCta = document.getElementById("navCta");
   if(navCta) {
     navCta.textContent = T("nav_cta");
-    navCta.setAttribute("href", "#book");
+    navCta.setAttribute("href", (l==="en"?"":l+"/") + "method.html#book");   /* pt/ and it/ carry <base href="../">, so a bare #book left the page */
   }
   
+  /* the two Book the call links jump inside this page, whatever its address carries (?lang=, base href) */
+  [navCta, document.getElementById("heroCta1")].forEach(function(a){
+    if(a && !a.dataset.jump){ a.dataset.jump = "1"; a.addEventListener("click", function(e){
+      var b = document.getElementById("book"); if(b){ e.preventDefault(); b.scrollIntoView({behavior:"smooth"}); }
+    }); }
+  });
   var heroCta = document.getElementById("heroCta1");
   if(heroCta) {
     heroCta.textContent = T("hero_cta1");
-    heroCta.setAttribute("href", "#book");
+    heroCta.setAttribute("href", (l==="en"?"":l+"/") + "method.html#book");
   }
   
   var cm = document.getElementById("ctaMail");
   if(cm) {
     cm.textContent = T("cta_btn");
-    cm.setAttribute("href","mailto:"+EMAIL+"?subject="+encodeURIComponent(T("mail_subject"))+"&body="+encodeURIComponent(T("mail_body")));
+    /* the diagnostic opens the Talk to us form on the home page, as on every other page (14 Dec 2026) */
+    cm.setAttribute("href","index.html?lang="+l+"#contact");
+  }
+  var ct = document.getElementById("ctaTest");
+  if(ct) {
+    ct.setAttribute("href", (l==="en"?"":l+"/") + "team.html#test");
   }
 
   var sw = document.querySelectorAll("#langSwitch button");
@@ -1392,17 +1407,6 @@ function buildPlain(){
 }
 
 /* ============ MISC ============ */
-document.getElementById("ctaMail").addEventListener("click", function(){
-  var toast = document.getElementById("copyToast");
-  function done(){
-    toast.textContent = T("cta_copied");
-    toast.style.opacity = "1";
-    setTimeout(function(){ toast.style.opacity = "0"; }, 2800);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(EMAIL).then(done, function(){});
-  }
-});
 var swb = document.querySelectorAll("#langSwitch button");
 for(var s=0;s<swb.length;s++){
   (function(b){

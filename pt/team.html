@@ -77,6 +77,8 @@
   .nav-r .lk[aria-current]{color:var(--graphite);font-weight:600;box-shadow:inset 0 -2px 0 var(--red);}
   @media (max-width:1000px){ .nav-r .lk{display:none;} }
   @media (max-width:700px){ .nav-r{gap:var(--s1);} .nav-r .btn-cta{padding:0 14px;} }
+  @media (max-width:400px){ .nav-r .btn-cta{padding:0 12px;font-size:14px;} }   /* "Agendar a conversa" fits a 375 px phone */
+  @media (max-width:360px){ .nav .brand span{display:none;} }   /* the wordmark steps aside on the smallest phones, as on the other pages */
   .btn-cta{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:4px;background:var(--red);color:var(--white);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .2s;}
   .btn-cta:hover{background:#8E0F22;}
 
@@ -254,7 +256,7 @@
     <a class="brand" href="pt/"><svg role="img" aria-label="Concept" viewBox="0 0 400 400"><path d="M 340.95 251.30 A 150 150 0 1 1 340.95 148.70" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="200" cy="200" r="11" fill="#1A1A1A"/><polygon points="322.87,113.96 208.03,211.47 191.97,188.53" fill="#B3132B"/><circle cx="322.87" cy="113.96" r="7" fill="#B3132B"/></svg><span>CONCEPT</span></a>
     <div class="nav-r">
       <button class="btn-icon" id="soundBtn" type="button" aria-label="Ativar som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <a class="btn-cta" href="pt/#start">Fale conosco</a>
+      <a class="btn-cta" href="pt/?lang=pt#contact">Agendar a conversa</a>
     </div>
   </div>
 </header>
@@ -296,7 +298,7 @@
     <p class="eyebrow">COMO FUNCIONA PARA A SUA EMPRESA</p>
     <h2 class="d-l">Pratique em particular. <em>Melhore</em> em público.</h2>
     <div class="cols">
-      <div><span class="t-card">O que fica com o aluno</span><p class="body">As conversas com os coaches ficam entre o aluno e o coach. A empresa nunca vê as respostas nem o nível de cada pessoa. Cada um pratica a frase que nunca arriscaria numa reunião.</p></div>
+      <div><span class="t-card">O que fica com o aluno</span><p class="body">As conversas com os coaches ficam entre o aluno e o coach. A empresa nunca vê as respostas nem o nível de cada pessoa. O que ela recebe é o relatório mensal das aulas, com horas e presença. Cada um pratica a frase que nunca arriscaria numa reunião.</p></div>
       <div><span class="t-card">Como se encaixa nas aulas</span><p class="body">O app retoma o que apareceu na aula, então a prática começa onde a aula parou. Todo coach segue o mesmo método que o professor em sala.</p></div>
     </div>
   </div>
@@ -314,12 +316,12 @@
       <p class="eyebrow">O SEU RESULTADO</p>
       <div id="rWait"><h2 class="d-l">Veja onde a sua equipe <em>acerta.</em></h2>
         <p class="body-l">Responda às cinco perguntas acima e o seu resultado aparece aqui.</p>
-        <div class="r-go" style="margin-top:var(--s5)"><a class="btn-pri" href="pt/#start">Agendar a conversa de diagnóstico</a></div></div>
+        <div class="r-go" style="margin-top:var(--s5)"><a class="btn-pri" href="pt/?lang=pt#contact">Agendar a conversa de diagnóstico</a></div></div>
       <div id="rDone" hidden>
         <h2 class="d-l">Você acertou <em id="rNum">cinco</em> de cinco.</h2>
         <p class="body-l">Aqui está onde o seu inglês acerta e onde erra. Cada coach trabalha um destes pontos no app, alguns minutos por dia.</p>
         <ul class="r-list"><li class="r-row" data-n="1" hidden><img src="team/victor-hugo-face.webp" alt="Victor Hugo, coach de registro" width="56" height="56"><div class="r-name"><span class="t-card">Victor Hugo</span><span class="micro">REGISTRO</span></div><p class="body r-note"><span class="n-land" hidden>Você pediu uma data e manteve o cliente.</span><span class="n-slip" hidden>O seu lembrete estava correto, mas não pedia nada que o cliente pudesse fazer.</span></p><span class="pill"><span class="p-land" hidden>ACERTOU</span><span class="p-slip" hidden>ERROU</span></span></li><li class="r-row" data-n="2" hidden><img src="team/luana-face.webp" alt="Luana, coach de gramática e pontuação" width="56" height="56"><div class="r-name"><span class="t-card">Luana</span><span class="micro">GRAMÁTICA E PONTUAÇÃO</span></div><p class="body r-note"><span class="n-land" hidden>Frase correta para um relatório ao conselho.</span><span class="n-slip" hidden>“Less” com coisas que se contam. Fácil de não ver, fácil para um conselho notar.</span></p><span class="pill"><span class="p-land" hidden>ACERTOU</span><span class="p-slip" hidden>ERROU</span></span></li><li class="r-row" data-n="3" hidden><img src="team/bia-face.webp" alt="Bia, coach de expressões" width="56" height="56"><div class="r-name"><span class="t-card">Bia</span><span class="micro">EXPRESSÕES</span></div><p class="body r-note"><span class="n-land" hidden>Você entendeu o cliente do jeito que ele quis dizer.</span><span class="n-slip" hidden>A frase era mais suave do que o seu significado.</span></p><span class="pill"><span class="p-land" hidden>ACERTOU</span><span class="p-slip" hidden>ERROU</span></span></li><li class="r-row" data-n="4" hidden><img src="team/murillo-face.webp" alt="Murillo, coach de pronúncia e escuta" width="56" height="56"><div class="r-name"><span class="t-card">Murillo</span><span class="micro">PRONÚNCIA E ESCUTA</span></div><p class="body r-note"><span class="n-land" hidden>Você deu tônica à palavra que importava.</span><span class="n-slip" hidden>A tônica caiu na palavra errada, e a correção se perdeu.</span></p><span class="pill"><span class="p-land" hidden>ACERTOU</span><span class="p-slip" hidden>ERROU</span></span></li><li class="r-row" data-n="5" hidden><img src="team/marcelo-face.webp" alt="Marcelo, coach de origem das palavras" width="56" height="56"><div class="r-name"><span class="t-card">Marcelo</span><span class="micro">ORIGEM DAS PALAVRAS</span></div><p class="body r-note"><span class="n-land" hidden>Você sabia de onde a palavra veio.</span><span class="n-slip" hidden>A palavra teve uma origem mais sombria do que a maioria imagina.</span></p><span class="pill"><span class="p-land" hidden>ACERTOU</span><span class="p-slip" hidden>ERROU</span></span></li></ul>
-        <div class="r-go"><a class="btn-pri" href="pt/#start">Agendar a conversa de diagnóstico</a><a class="lk" id="shareTest" href="pt/team.html#test">Enviar o teste para a sua equipe</a></div>
+        <div class="r-go"><a class="btn-pri" href="pt/?lang=pt#contact">Agendar a conversa de diagnóstico</a><a class="lk" id="shareTest" href="pt/team.html#test">Enviar o teste para a sua equipe</a></div>
       </div>
     </div>
   </div>

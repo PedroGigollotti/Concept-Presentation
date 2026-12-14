@@ -76,6 +76,8 @@
   .nav-r .lk[aria-current]{color:var(--graphite);font-weight:600;box-shadow:inset 0 -2px 0 var(--red);}
   @media (max-width:1000px){ .nav-r .lk{display:none;} }
   @media (max-width:700px){ .nav-r{gap:var(--s1);} .nav-r .btn-cta{padding:0 14px;} }
+  @media (max-width:400px){ .nav-r .btn-cta{padding:0 12px;font-size:14px;} }   /* "Agendar a conversa" fits a 375 px phone */
+  @media (max-width:360px){ .nav .brand span{display:none;} }   /* the wordmark steps aside on the smallest phones, as on the other pages */
   .btn-cta{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:4px;background:var(--red);color:var(--white);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .2s;}
   .btn-cta:hover{background:#8E0F22;}
 
@@ -267,7 +269,7 @@
     <a class="brand" href="index.html"><svg role="img" aria-label="Concept" viewBox="0 0 400 400"><path d="M 340.95 251.30 A 150 150 0 1 1 340.95 148.70" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="200" cy="200" r="11" fill="#1A1A1A"/><polygon points="322.87,113.96 208.03,211.47 191.97,188.53" fill="#B3132B"/><circle cx="322.87" cy="113.96" r="7" fill="#B3132B"/></svg><span>CONCEPT</span></a>
     <div class="nav-r">
       <button class="btn-icon" id="soundBtn" type="button" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <a class="btn-cta" href="index.html#start">Talk to us</a>
+      <a class="btn-cta" href="index.html?lang=en#contact">Book the call</a>
     </div>
   </div>
 </header>
@@ -309,7 +311,7 @@
     <p class="eyebrow">HOW IT WORKS FOR YOUR COMPANY</p>
     <h2 class="d-l">Practice in private. <em>Improve</em> in public.</h2>
     <div class="cols">
-      <div><span class="t-card">What stays with the learner</span><p class="body">Conversations with the coaches stay between the learner and the coach. The company never sees an individual's answers or level. People practice the sentence they would never risk in a meeting.</p></div>
+      <div><span class="t-card">What stays with the learner</span><p class="body">Conversations with the coaches stay between the learner and the coach. The company never sees an individual's answers or level. What it receives is the monthly report on the lessons, with hours and attendance. People practice the sentence they would never risk in a meeting.</p></div>
       <div><span class="t-card">How it fits the lessons</span><p class="body">The app picks up what came up in class, so the practice starts where the lesson stopped. Every coach follows the same method as the teacher in the room.</p></div>
     </div>
   </div>
@@ -327,12 +329,12 @@
       <p class="eyebrow">YOUR RESULT</p>
       <div id="rWait"><h2 class="d-l">See where your team <em>lands.</em></h2>
         <p class="body-l">Answer the five questions above and your result appears here.</p>
-        <div class="r-go" style="margin-top:var(--s5)"><a class="btn-pri" href="index.html#start">Book the diagnostic call</a></div></div>
+        <div class="r-go" style="margin-top:var(--s5)"><a class="btn-pri" href="index.html?lang=en#contact">Book the diagnostic call</a></div></div>
       <div id="rDone" hidden>
         <h2 class="d-l">You landed <em id="rNum">five</em> of five.</h2>
         <p class="body-l">Here is where your English lands and where it slips. Each coach works on one of these in the app, a few minutes a day.</p>
         <ul class="r-list"><li class="r-row" data-n="1" hidden><img src="team/victor-hugo-face.webp" alt="Victor Hugo, register coach" width="56" height="56"><div class="r-name"><span class="t-card">Victor Hugo</span><span class="micro">REGISTER</span></div><p class="body r-note"><span class="n-land" hidden>You asked for a date and kept the client.</span><span class="n-slip" hidden>Your reminder was correct but asked for nothing the client could act on.</span></p><span class="pill"><span class="p-land" hidden>LANDED</span><span class="p-slip" hidden>SLIPPED</span></span></li><li class="r-row" data-n="2" hidden><img src="team/luana-face.webp" alt="Luana, grammar and punctuation coach" width="56" height="56"><div class="r-name"><span class="t-card">Luana</span><span class="micro">GRAMMAR AND PUNCTUATION</span></div><p class="body r-note"><span class="n-land" hidden>Clean sentence for a board report.</span><span class="n-slip" hidden>“Less” with things you count. Easy to miss, easy for a board to notice.</span></p><span class="pill"><span class="p-land" hidden>LANDED</span><span class="p-slip" hidden>SLIPPED</span></span></li><li class="r-row" data-n="3" hidden><img src="team/bia-face.webp" alt="Bia, expressions coach" width="56" height="56"><div class="r-name"><span class="t-card">Bia</span><span class="micro">EXPRESSIONS</span></div><p class="body r-note"><span class="n-land" hidden>You read the client the way the client meant it.</span><span class="n-slip" hidden>The phrase was softer than its meaning.</span></p><span class="pill"><span class="p-land" hidden>LANDED</span><span class="p-slip" hidden>SLIPPED</span></span></li><li class="r-row" data-n="4" hidden><img src="team/murillo-face.webp" alt="Murillo, pronunciation and listening coach" width="56" height="56"><div class="r-name"><span class="t-card">Murillo</span><span class="micro">PRONUNCIATION AND LISTENING</span></div><p class="body r-note"><span class="n-land" hidden>You stressed the word that mattered.</span><span class="n-slip" hidden>The stress fell on the wrong word, so the point got lost.</span></p><span class="pill"><span class="p-land" hidden>LANDED</span><span class="p-slip" hidden>SLIPPED</span></span></li><li class="r-row" data-n="5" hidden><img src="team/marcelo-face.webp" alt="Marcelo, word origins coach" width="56" height="56"><div class="r-name"><span class="t-card">Marcelo</span><span class="micro">WORD ORIGINS</span></div><p class="body r-note"><span class="n-land" hidden>You knew where the word came from.</span><span class="n-slip" hidden>The word had a darker start than most people guess.</span></p><span class="pill"><span class="p-land" hidden>LANDED</span><span class="p-slip" hidden>SLIPPED</span></span></li></ul>
-        <div class="r-go"><a class="btn-pri" href="index.html#start">Book the diagnostic call</a><a class="lk" id="shareTest" href="#test">Send the test to your team</a></div>
+        <div class="r-go"><a class="btn-pri" href="index.html?lang=en#contact">Book the diagnostic call</a><a class="lk" id="shareTest" href="#test">Send the test to your team</a></div>
       </div>
     </div>
   </div>

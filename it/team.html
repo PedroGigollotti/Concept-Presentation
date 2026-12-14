@@ -77,6 +77,8 @@
   .nav-r .lk[aria-current]{color:var(--graphite);font-weight:600;box-shadow:inset 0 -2px 0 var(--red);}
   @media (max-width:1000px){ .nav-r .lk{display:none;} }
   @media (max-width:700px){ .nav-r{gap:var(--s1);} .nav-r .btn-cta{padding:0 14px;} }
+  @media (max-width:400px){ .nav-r .btn-cta{padding:0 12px;font-size:14px;} }   /* "Agendar a conversa" fits a 375 px phone */
+  @media (max-width:360px){ .nav .brand span{display:none;} }   /* the wordmark steps aside on the smallest phones, as on the other pages */
   .btn-cta{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:4px;background:var(--red);color:var(--white);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .2s;}
   .btn-cta:hover{background:#8E0F22;}
 
@@ -254,7 +256,7 @@
     <a class="brand" href="it/"><svg role="img" aria-label="Concept" viewBox="0 0 400 400"><path d="M 340.95 251.30 A 150 150 0 1 1 340.95 148.70" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="200" cy="200" r="11" fill="#1A1A1A"/><polygon points="322.87,113.96 208.03,211.47 191.97,188.53" fill="#B3132B"/><circle cx="322.87" cy="113.96" r="7" fill="#B3132B"/></svg><span>CONCEPT</span></a>
     <div class="nav-r">
       <button class="btn-icon" id="soundBtn" type="button" aria-label="Attiva audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <a class="btn-cta" href="it/#start">Contattaci</a>
+      <a class="btn-cta" href="it/?lang=it#contact">Prenota la call</a>
     </div>
   </div>
 </header>
@@ -296,7 +298,7 @@
     <p class="eyebrow">COME FUNZIONA PER LA TUA AZIENDA</p>
     <h2 class="d-l">Esercitati in privato. <em>Migliora</em> in pubblico.</h2>
     <div class="cols">
-      <div><span class="t-card">Che cosa resta allo studente</span><p class="body">Le conversazioni con i coach restano tra lo studente e il coach. L’azienda non vede mai le risposte né il livello di una singola persona. Ognuno si esercita sulla frase che non rischierebbe mai in una riunione.</p></div>
+      <div><span class="t-card">Che cosa resta allo studente</span><p class="body">Le conversazioni con i coach restano tra lo studente e il coach. L’azienda non vede mai le risposte né il livello di una singola persona. Quello che riceve è il report mensile delle lezioni, con ore e presenze. Ognuno si esercita sulla frase che non rischierebbe mai in una riunione.</p></div>
       <div><span class="t-card">Come si collega alle lezioni</span><p class="body">L’app riprende quello che è emerso in classe, così la pratica comincia dove la lezione si è fermata. Ogni coach segue lo stesso metodo dell’insegnante in aula.</p></div>
     </div>
   </div>
@@ -314,12 +316,12 @@
       <p class="eyebrow">IL TUO RISULTATO</p>
       <div id="rWait"><h2 class="d-l">Scopri dove il tuo team <em>risponde bene.</em></h2>
         <p class="body-l">Rispondi alle cinque domande qui sopra e il tuo risultato appare qui.</p>
-        <div class="r-go" style="margin-top:var(--s5)"><a class="btn-pri" href="it/#start">Prenota la call di diagnosi</a></div></div>
+        <div class="r-go" style="margin-top:var(--s5)"><a class="btn-pri" href="it/?lang=it#contact">Prenota la call di diagnosi</a></div></div>
       <div id="rDone" hidden>
         <h2 class="d-l">Hai risposto bene a <em id="rNum">cinque</em> su cinque.</h2>
         <p class="body-l">Ecco dove il tuo inglese funziona e dove sbaglia. Ogni coach lavora su uno di questi punti nell’app, pochi minuti al giorno.</p>
         <ul class="r-list"><li class="r-row" data-n="1" hidden><img src="team/victor-hugo-face.webp" alt="Victor Hugo, coach di registro" width="56" height="56"><div class="r-name"><span class="t-card">Victor Hugo</span><span class="micro">REGISTRO</span></div><p class="body r-note"><span class="n-land" hidden>Hai chiesto una data e hai tenuto il cliente.</span><span class="n-slip" hidden>Il tuo promemoria era corretto, ma non chiedeva niente che il cliente potesse fare.</span></p><span class="pill"><span class="p-land" hidden>GIUSTA</span><span class="p-slip" hidden>SBAGLIATA</span></span></li><li class="r-row" data-n="2" hidden><img src="team/luana-face.webp" alt="Luana, coach di grammatica e punteggiatura" width="56" height="56"><div class="r-name"><span class="t-card">Luana</span><span class="micro">GRAMMATICA E PUNTEGGIATURA</span></div><p class="body r-note"><span class="n-land" hidden>Frase corretta per un report al consiglio.</span><span class="n-slip" hidden>“Less” con cose che si contano. Facile da non vedere, facile da notare per un consiglio.</span></p><span class="pill"><span class="p-land" hidden>GIUSTA</span><span class="p-slip" hidden>SBAGLIATA</span></span></li><li class="r-row" data-n="3" hidden><img src="team/bia-face.webp" alt="Bia, coach di espressioni" width="56" height="56"><div class="r-name"><span class="t-card">Bia</span><span class="micro">ESPRESSIONI</span></div><p class="body r-note"><span class="n-land" hidden>Hai capito il cliente come lui intendeva.</span><span class="n-slip" hidden>La frase era più morbida del suo significato.</span></p><span class="pill"><span class="p-land" hidden>GIUSTA</span><span class="p-slip" hidden>SBAGLIATA</span></span></li><li class="r-row" data-n="4" hidden><img src="team/murillo-face.webp" alt="Murillo, coach di pronuncia e ascolto" width="56" height="56"><div class="r-name"><span class="t-card">Murillo</span><span class="micro">PRONUNCIA E ASCOLTO</span></div><p class="body r-note"><span class="n-land" hidden>Hai messo l’accento sulla parola che contava.</span><span class="n-slip" hidden>L’accento è caduto sulla parola sbagliata, e la correzione si è persa.</span></p><span class="pill"><span class="p-land" hidden>GIUSTA</span><span class="p-slip" hidden>SBAGLIATA</span></span></li><li class="r-row" data-n="5" hidden><img src="team/marcelo-face.webp" alt="Marcelo, coach di origine delle parole" width="56" height="56"><div class="r-name"><span class="t-card">Marcelo</span><span class="micro">ORIGINE DELLE PAROLE</span></div><p class="body r-note"><span class="n-land" hidden>Sapevi da dove viene la parola.</span><span class="n-slip" hidden>La parola ha un’origine più cupa di quanto si immagini.</span></p><span class="pill"><span class="p-land" hidden>GIUSTA</span><span class="p-slip" hidden>SBAGLIATA</span></span></li></ul>
-        <div class="r-go"><a class="btn-pri" href="it/#start">Prenota la call di diagnosi</a><a class="lk" id="shareTest" href="it/team.html#test">Invia il test al tuo team</a></div>
+        <div class="r-go"><a class="btn-pri" href="it/?lang=it#contact">Prenota la call di diagnosi</a><a class="lk" id="shareTest" href="it/team.html#test">Invia il test al tuo team</a></div>
       </div>
     </div>
   </div>
