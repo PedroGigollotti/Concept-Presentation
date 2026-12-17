@@ -65,3 +65,19 @@
 }
 
 @media (prefers-reduced-motion:reduce){.page-stack.ready .ps-link,.page-stack.ready .ps-lang{transition:none;}}
+
+/* WhatsApp button, bottom right, every page (page-stack.js adds it). WhatsApp's own green so it reads at a glance;
+   the white glyph on #25D366 is the platform's standard mark. Under the page dialogs (z-index 100 and above). */
+.wa-float{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));
+  z-index:98;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#25D366;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.2);
+  text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  transition:transform .14s cubic-bezier(.23,1,.32,1),box-shadow .14s ease;}
+.wa-float svg{width:30px;height:30px;}
+.wa-float:active{transform:scale(.94);}
+@media (hover:hover) and (pointer:fine){.wa-float:hover{box-shadow:0 8px 22px rgba(0,0,0,.34),0 1px 3px rgba(0,0,0,.2);}}
+.wa-float:focus-visible{outline:2px solid #E7E8EA;outline-offset:3px;}
+@media (max-width:760px){.wa-float{width:52px;height:52px;right:16px;bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));}.wa-float svg{width:28px;height:28px;}}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none;}}
+@media print{.wa-float{display:none;}}
