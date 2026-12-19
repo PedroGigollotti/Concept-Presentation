@@ -283,7 +283,7 @@
       <div class="go"><a class="btn-pri" id="teamBtn" href="it/team.html#victor-hugo">Conosci il team</a><span class="caption"><a href="it/team.html#test">Oppure vai direttamente al test di cinque domande</a></span></div>
     </div>
     <div class="h-netto">
-      <div class="stage breathe" id="heroNetto"><img src="team/netto-point-first.webp?v=12" alt="Netto, direttore accademico" width="440" height="716"></div>
+      <div class="stage breathe" id="heroNetto"><img src="team/netto-point-first.webp?v=20" alt="Netto, direttore accademico" width="440" height="716"></div>
       <p class="d-s">Netto</p>
       <span class="micro">DIRETTORE ACCADEMICO</span>
     </div>
@@ -310,7 +310,7 @@
 
 <section class="result" id="result">
   <div class="wrap">
-    <div class="r-side"><div class="r-film" id="rFilm"><video id="closingFilm" playsinline muted preload="none" poster="team/netto-closing-first.webp?v=10" data-src="team/netto-closing.mp4?v=10" width="720" height="1280" aria-label="Netto"></video></div>
+    <div class="r-side"><div class="r-film" id="rFilm"><video id="closingFilm" playsinline muted preload="none" poster="team/netto-closing-first.webp?v=20" data-src="team/netto-closing.mp4?v=20" width="720" height="1280" aria-label="Netto"></video></div>
       <button class="btn-sec" id="hearNetto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ascolta Netto</span></button></div>
     <div>
       <p class="eyebrow">IL TUO RISULTATO</p>
@@ -341,13 +341,13 @@
   /* Netto points once, toward the team, then only breathes */
   var hero = document.getElementById('heroNetto'), himg = hero.querySelector('img');
   if(!reduce){
-    fetch('team/netto-point.webp?v=12').then(function(r){ return r.blob(); }).then(function(b){
+    fetch('team/netto-point.webp?v=20').then(function(r){ return r.blob(); }).then(function(b){
       var u = URL.createObjectURL(b);
       setTimeout(function(){ hero.classList.remove('breathe'); himg.src = u;
-        setTimeout(function(){ himg.src = 'team/netto-point-still.webp?v=12'; URL.revokeObjectURL(u); hero.classList.add('breathe'); }, 133 * 1000 / 15 + 60);
+        setTimeout(function(){ himg.src = 'team/netto-point-still.webp?v=20'; URL.revokeObjectURL(u); hero.classList.add('breathe'); }, 133 * 1000 / 15 + 60);
       }, 700);
     }).catch(function(){});
-  } else { himg.src = 'team/netto-point-still.webp?v=12'; }
+  } else { himg.src = 'team/netto-point-still.webp?v=20'; }
 
   /* the coaches move on their own as in the app, mouth closed (the app's rule: a mouth never moves without a voice) */
   /* Each move is a 720-wide video of the app's take; when it ends the still underneath becomes that
@@ -402,7 +402,7 @@
       stop: function(){ if(!v.paused) v.pause(); box.classList.remove('speaking'); btn.classList.remove('playing'); }
     };
     function next(){
-      v.src = 'team/' + says[q] + '.mp4?v=12'; v.muted = false;
+      v.src = 'team/' + says[q] + '.mp4?v=20'; v.muted = false;
       box.classList.add('speaking'); btn.classList.add('playing');
       var pr = v.play(); if(pr && pr.catch) pr.catch(function(){ p.stop(); });
     }

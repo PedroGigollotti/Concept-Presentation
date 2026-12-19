@@ -2271,7 +2271,7 @@ window.addEventListener('pageshow', function (e) {
   tabs.style.setProperty('--dur', DUR + 'ms');
   fig.addEventListener('canplay', function(){ if(!reduce && visible && fig.paused && fig.currentTime === 0){ var p = fig.play(); if(p && p.catch) p.catch(function(){}); } });
 
-  function preload(i){ var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = TEAM[i].id === 'netto' ? 'team/home-netto-still.webp?v=7' : 'team/move-'+TEAM[i].id+'-start.webp'; document.head.appendChild(l); }
+  function preload(i){ var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = TEAM[i].id === 'netto' ? 'team/home-netto-still.webp?v=20' : 'team/move-'+TEAM[i].id+'-start.webp'; document.head.appendChild(l); }
 
   function typeInto(el, text, done){
     if(reduce){ el.textContent = text; done(); return; }
@@ -2300,7 +2300,7 @@ window.addEventListener('pageshow', function (e) {
     var ask = document.getElementById('tAsk'), ans = document.getElementById('tAns');
     var askT = document.getElementById('tAskText'), ansT = document.getElementById('tAnsText');
     ask.classList.remove('on'); ans.classList.remove('on'); askT.textContent = ''; ansT.innerHTML = '';
-    fig.poster = m.id === 'netto' ? 'team/home-netto-still.webp?v=7' : 'team/move-'+m.id+'-start.webp';
+    fig.poster = m.id === 'netto' ? 'team/home-netto-still.webp?v=20' : 'team/move-'+m.id+'-start.webp';
     document.getElementById('tLine').textContent = '\u201c' + m.line + '\u201d';
     if(!reduce){
       /* the member says the line, then makes their own gesture from the app, mouth closed (Netto greets).
@@ -2309,7 +2309,7 @@ window.addEventListener('pageshow', function (e) {
       var still = function(){ fig.muted = true; fig.src = m.id === 'netto' ? 'team/app-netto-greet.mp4' : 'team/move-'+m.id+(m.id === 'murillo' ? '-receive' : '-signature')+'.mp4'; var p2 = fig.play(); if(p2 && p2.catch) p2.catch(function(){}); };
       if(m.punch && soundOn){
         fig._after = still;
-        fig.muted = false; fig.src = 'team/home-'+m.punch+'.mp4?v=12';
+        fig.muted = false; fig.src = 'team/home-'+m.punch+'.mp4?v=20';
         var pr = fig.play();
         if(pr && pr.then) pr.then(null, function(){ if(cur === i) still(); });
       } else still();
