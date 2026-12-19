@@ -2281,14 +2281,14 @@ window.addEventListener('pageshow', function (e) {
   TEAM.forEach(function(m, i){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'ttab'; b.setAttribute('role','tab');
-    b.innerHTML = '<img src="team/'+m.id+'-face.webp" alt="" width="34" height="34"><span>'+m.name+'</span><i class="bar"></i>';
+    b.innerHTML = '<img src="team/'+m.id+'-face.webp?v=21" alt="" width="34" height="34"><span>'+m.name+'</span><i class="bar"></i>';
     b.addEventListener('click', function(){ show(i, true); });
     tabs.appendChild(b);
   });
   tabs.style.setProperty('--dur', DUR + 'ms');
   fig.addEventListener('canplay', function(){ if(!reduce && visible && fig.paused && fig.currentTime === 0){ var p = fig.play(); if(p && p.catch) p.catch(function(){}); } });
 
-  function preload(i){ var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = TEAM[i].id === 'netto' ? 'team/home-netto-still.webp?v=20' : 'team/move-'+TEAM[i].id+'-start.webp'; document.head.appendChild(l); }
+  function preload(i){ var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = TEAM[i].id === 'netto' ? 'team/home-netto-still.webp?v=21' : 'team/move-'+TEAM[i].id+'-start.webp?v=21'; document.head.appendChild(l); }
 
   function typeInto(el, text, done){
     if(reduce){ el.textContent = text; done(); return; }
@@ -2305,7 +2305,7 @@ window.addEventListener('pageshow', function (e) {
     document.getElementById('tName').textContent = m.name;
     document.getElementById('tRole').textContent = L('role_' + m.id);
     document.getElementById('tAnsWho').textContent = m.name;
-    document.getElementById('tAnsFace').src = 'team/'+m.id+'-face.webp';
+    document.getElementById('tAnsFace').src = 'team/'+m.id+'-face.webp?v=21';
     /* A <img> nasce `hidden` porque uma <img> sem src desenha o icone de
        imagem partida no Safari e e anunciada por um leitor de ecra. So
        aparece quando tem de facto um rosto para mostrar. */
@@ -2317,16 +2317,16 @@ window.addEventListener('pageshow', function (e) {
     var ask = document.getElementById('tAsk'), ans = document.getElementById('tAns');
     var askT = document.getElementById('tAskText'), ansT = document.getElementById('tAnsText');
     ask.classList.remove('on'); ans.classList.remove('on'); askT.textContent = ''; ansT.innerHTML = '';
-    fig.poster = m.id === 'netto' ? 'team/home-netto-still.webp?v=20' : 'team/move-'+m.id+'-start.webp';
+    fig.poster = m.id === 'netto' ? 'team/home-netto-still.webp?v=21' : 'team/move-'+m.id+'-start.webp?v=21';
     document.getElementById('tLine').textContent = '\u201c' + m.line + '\u201d';
     if(!reduce){
       /* the member says the line, then makes their own gesture from the app, mouth closed (Netto greets).
          The old scene clips moved the mouth with no voice (Pedro, 6 Oct 2026: Murillo kept moving
          his mouth); "os agentes estao estaticos no site": they keep moving, silently. */
-      var still = function(){ fig.muted = true; fig.src = m.id === 'netto' ? 'team/app-netto-greet.mp4' : 'team/move-'+m.id+(m.id === 'murillo' ? '-receive' : '-signature')+'.mp4'; var p2 = fig.play(); if(p2 && p2.catch) p2.catch(function(){}); };
+      var still = function(){ fig.muted = true; fig.src = m.id === 'netto' ? 'team/app-netto-greet.mp4?v=21' : 'team/move-'+m.id+(m.id === 'murillo' ? '-receive' : '-signature')+'.mp4?v=21'; var p2 = fig.play(); if(p2 && p2.catch) p2.catch(function(){}); };
       if(m.punch && soundOn){
         fig._after = still;
-        fig.muted = false; fig.src = 'team/home-'+m.punch+'.mp4?v=20';
+        fig.muted = false; fig.src = 'team/home-'+m.punch+'.mp4?v=21';
         var pr = fig.play();
         if(pr && pr.then) pr.then(null, function(){ if(cur === i) still(); });
       } else still();
