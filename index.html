@@ -83,6 +83,9 @@
   @media (max-width:900px){.bballoon{right:auto;left:8px;}}
   .tfig{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;min-width:0;}
   .tfig video{display:block;height:540px;width:auto;max-width:100%;aspect-ratio:720/1010;object-fit:contain;object-position:bottom;background:#E7E8EA;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%);mask-composite:intersect;}
+  /* Coach clips melt into the grey (Pedro, 19 Dec 2026: 'da pra ver o corte quadrado do quadro'): phones paint video a few levels lighter or darker than the page, so the clip is lifted 3.5% and blended with darken, and its background always resolves to the page grey. */
+  .tfig{background:#E7E8EA;}
+  .tfig video{filter:brightness(1.035);mix-blend-mode:darken;}
   .tswap{transition:opacity .45s ease,transform .6s cubic-bezier(.25,1,.25,1);}
   .tstage.out .tswap{opacity:0;transform:translateY(14px);}
   .tstage.out .tfig .tswap{transform:translateX(30px);}

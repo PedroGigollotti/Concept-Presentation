@@ -84,9 +84,9 @@
 
   /* avatars: sized by head height; their ground is the page's, the body fades into it */
   .av{width:min(var(--w),82vw);margin:0 auto;position:relative;}
-  .av .mv{position:absolute;inset:0;width:100%;height:auto;opacity:0;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 96%);mask-image:linear-gradient(to bottom,#000 70%,transparent 96%);}
+  .av .mv{position:absolute;inset:0;width:100%;height:auto;opacity:0;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 96%),linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 70%,transparent 96%),linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect;}
   .av .mv.on{opacity:1;}
-  .av img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 96%);mask-image:linear-gradient(to bottom,#000 70%,transparent 96%);}
+  .av img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 96%),linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 70%,transparent 96%),linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect;}
   .enter{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);}
   .enter.in{opacity:1;transform:none;}
   .breathe{animation:breathe 6s ease-in-out infinite;transform-origin:50% 90%;}
@@ -165,6 +165,8 @@
   .p-left .c-av{order:3;}
   .p-left .cgrid{grid-template-columns:370px minmax(0,1fr) 424px;}
   .c-av{position:relative;}
+  /* Coach clips melt into the grey (Pedro, 19 Dec 2026: 'da pra ver o corte quadrado do quadro'): phones paint video a few levels lighter or darker than the page, so the clip is lifted 3.5% and blended with darken, and its background always resolves to the page grey. */
+  .c-av,.r-film{filter:brightness(1.035);mix-blend-mode:darken;}
   .c-av .say{position:absolute;left:50%;bottom:0;width:min(var(--sw),82vw);transform:translateX(-50%);opacity:0;transition:opacity .12s;background:var(--platinum);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 96%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 70%,transparent 96%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-composite:intersect;}
   .c-av.speaking .say{opacity:1;}
   .c-text .d-l{margin:var(--s2) 0 var(--s3);}
