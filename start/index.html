@@ -27,7 +27,7 @@
   .key{margin:40px 0 0;padding:26px 24px;border-top:1px solid var(--line-dark);display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
   .key p{margin:0;color:var(--gray);font-size:16px;line-height:1.5;max-width:620px;} .key p b{color:#fff;}
   .qr{display:flex;align-items:center;gap:14px;color:var(--gray);font-size:13px;} .qr svg{width:92px;height:92px;background:#fff;border-radius:8px;padding:6px;} @media(max-width:760px){.qr{display:none;}}
-  footer{border-top:1px solid var(--line-dark);padding:28px 32px;display:flex;justify-content:space-between;gap:12px;color:var(--gray);font-size:13px;} footer .fl{display:flex;align-items:center;gap:12px;} footer svg{width:22px;height:22px;}
+  footer{border-top:1px solid var(--line-dark);padding:28px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--gray);font-size:13px;} footer .fl{display:flex;align-items:center;gap:12px;} footer svg{width:22px;height:22px;}
 </style>
 
 
@@ -80,7 +80,13 @@
     <div class="qr"><object data="qr-start.svg" type="image/svg+xml" aria-label="QR code for theconceptmethod.com/start" style="width:92px;height:92px;background:#fff;border-radius:8px;padding:6px"></object><span>On your phone:<br>scan to open this page</span></div>
   </div>
 </main>
-<footer><div class="fl"><svg role="img" aria-label="Concept" xmlns="http://www.w3.org/2000/svg" viewBox="-170 -170 340 340"><path d="M 140.95 51.30 A 150 150 0 1 1 140.95 -51.30" fill="none" stroke="#E4E6EA" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="11" fill="#E4E6EA"/><polygon points="122.87,-86.04 8.03,11.47 -8.03,-11.47" fill="#B3132B"/><circle cx="122.87" cy="-86.04" r="7" fill="#B3132B"/></svg><span>The Concept Method</span></div><div>theconceptmethod.com/start</div></footer>
+<footer><div class="fl"><svg role="img" aria-label="Concept" xmlns="http://www.w3.org/2000/svg" viewBox="-170 -170 340 340"><path d="M 140.95 51.30 A 150 150 0 1 1 140.95 -51.30" fill="none" stroke="#E4E6EA" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="11" fill="#E4E6EA"/><polygon points="122.87,-86.04 8.03,11.47 -8.03,-11.47" fill="#B3132B"/><circle cx="122.87" cy="-86.04" r="7" fill="#B3132B"/></svg><span>The Concept Method</span></div><div>theconceptmethod.com/start</div>
+<div class="footer-company" style="margin-top:14px;flex-basis:100%;font-size:12px;line-height:1.7;letter-spacing:0;text-transform:none">
+  <div>MYF Educação e Tecnologia Ltda · <span style="white-space:nowrap">CNPJ 70.940.312/0001-60</span></div>
+  <div>Av. Ernani do Amaral Peixoto, 300, Sala 505, Niterói, RJ, Brazil</div>
+  <a href="mailto:contact@theconceptmethod.com" style="color:inherit">contact@theconceptmethod.com</a>
+</div>
+</footer>
 <script>
   (function(){ var v=document.getElementById('film'), s=document.getElementById('src'); if (Math.min(screen.width, screen.height) < 800) { s.src='everything-you-have-mobile.mp4'; v.load(); } })();
 </script>
