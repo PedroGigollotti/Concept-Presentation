@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviso de privacidade | The Concept Method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000; --panel:#0B0B0B; --white:#fff;
+    --red:#B3132B; --red-hi:#8E0F22;
+    --gray:#8A8F98;
+    --red-ink:#B3132B; --red-small:#fff; --gray-ink:#70757E; --gray-dark:#4A4E57; --silver:#E4E6EA;
+    --line-dark:rgba(228, 230, 234, 0.12); --line-light:rgba(0,0,0,.09);
+    --sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+    --serif:'Instrument Serif',Georgia,serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#000;color:#000;font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;}
+  em,i{font-family:var(--serif);font-style:italic;color:var(--red-ink);}
+
+  /* ===== NAV (identical to about.html, without the language switch: this page is in English only) ===== */
+  #nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;padding:16px 32px;
+    background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-dark);}
+  #nav .brand{display:flex;align-items:center;gap:14px;text-decoration:none;}
+  #nav .brand svg{height:28px;width:auto;overflow:visible;transition:transform .35s ease;}
+  #nav .brand:hover svg{transform:rotate(-10deg) scale(1.1);}
+  #nav .wordmark{color:#B3132B;font-family:'Carlito','Calibri','Lato',var(--sans);font-weight:700;font-size:16px;letter-spacing:.43em;}
+  .nav-right{display:flex;align-items:center;gap:12px;z-index:105;}
+  .nav-link{color:var(--silver);font-family:var(--sans);font-weight:600;font-size:13px;
+    text-decoration:none;letter-spacing:.5px;opacity:.85;transition:opacity .22s ease;}
+  .nav-link:hover,.nav-link:focus-visible{opacity:1;color:var(--red-ink);}
+  #nav .cta{background:var(--red);color:#fff;border:none;border-radius:999px;padding:10px 20px;
+    font-family:var(--sans);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;text-decoration:none;
+    display:inline-flex;align-items:center;touch-action:manipulation;}
+  @media (max-width:760px){
+    #nav{padding:12px 16px;}
+    #nav .wordmark{display:none;}
+    #nav .cta{padding:9px 14px;font-size:12px;}
+    .nav-right .nav-link{display:none;}
+  }
+
+  /* ===== LAYOUT ===== */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .bg-black{background:#000;color:#fff;}
+  .bg-white{background:#fff;color:#000;--red-ink:#B3132B;--red-small:#B3132B;}
+  @media (max-width:760px){.wrap{padding:0 16px;}}
+
+  /* ===== THE NOTICE ===== */
+  .notice{max-width:760px;margin:0 auto;padding:160px 32px 96px;}
+  @media (max-width:760px){.notice{padding:132px 16px 64px;}}
+  .kicker{font-size:11.5px;font-weight:600;letter-spacing:3px;color:var(--red-small);margin:0 0 18px;}
+  .notice h1{font-family:var(--serif);font-weight:400;margin:0 0 10px;font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.02em;}
+  .notice .date{margin:0 0 34px;color:var(--gray-ink);font-size:14px;font-weight:600;}
+  .notice h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.4vw,32px);line-height:1.15;margin:56px 0 14px;letter-spacing:-.01em;}
+  .notice h3{font-weight:600;font-size:17px;margin:30px 0 10px;}
+  .notice p,.notice li{font-size:16px;line-height:1.68;color:var(--gray-dark);}
+  .notice p{margin:0 0 14px;}
+  .notice ul{margin:0 0 16px;padding-left:20px;}
+  .notice li{margin-bottom:6px;}
+  .notice strong{color:#000;font-weight:600;}
+  .notice a{color:var(--red-ink);text-underline-offset:2px;}
+  .toc{margin:0 0 8px;padding:20px 22px;border:1px solid var(--line-light);border-radius:14px;}
+  .toc ol{margin:0;padding-left:20px;}
+  .toc li{margin:2px 0;font-size:15px;}
+  .toc a{color:#000;text-decoration:none;}
+  .toc a:hover,.toc a:focus-visible{color:var(--red-ink);text-decoration:underline;}
+
+  /* rows instead of wide tables, so nothing scrolls sideways at 375 px */
+  .rows{margin:0 0 20px;border-top:1px solid var(--line-light);}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 22px;padding:14px 0;border-bottom:1px solid var(--line-light);}
+  .row.three{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.9fr);}
+  .row .k{font-weight:600;color:#000;font-size:15.5px;line-height:1.5;}
+  .row .v,.row .w{font-size:15.5px;line-height:1.6;color:var(--gray-dark);}
+  .row .v p{font-size:15.5px;margin:0 0 8px;}
+  .row .v p:last-child{margin:0;}
+  .row.head{padding:10px 0;}
+  .row.head div{font-size:11.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray-ink);}
+  @media (max-width:640px){
+    .row,.row.three{grid-template-columns:1fr;gap:4px;}
+    .row.head{display:none;}
+    .row .w::before{content:"Basis: ";font-weight:600;color:#000;}
+    .rows.where .row .w::before{content:"Where: ";}
+  }
+
+
+  footer{padding:34px 0 44px;border-top:1px solid var(--line-dark);}
+  .footrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+    gap:14px;font-size:11.5px;color:#7E838C;}
+  .footrow .fl{display:flex;align-items:center;gap:11px;}
+  .footrow svg{height:24px;width:auto;overflow:visible;}
+  .footrow a{color:#7E838C;}
+  /* Follow us: official logos, unmodified (Pedro, 16 Oct 2026) */
+  .follow-us{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:20px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#7E838C;}
+  .follow-us .follow-label{margin-right:8px;}
+  .follow-us a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;}
+  .follow-us a:hover img{opacity:.8;}
+  .follow-us a:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+  .follow-us img{display:block;width:30px;height:auto;border:0;}
+  .needle{transform-origin:200px 200px;}
+</style>
+<link rel="stylesheet" href="/concept-ui.css?v=10">
+<meta name="description" content="Quais dados pessoais a The Concept Method coleta no site, no Concept Lessons, no aplicativo Concept Coach e no WhatsApp, por quê, quem os recebe e por quanto tempo são guardados.">
+<link rel="canonical" href="https://theconceptmethod.com/pt/privacy.html">
+<link rel="alternate" hreflang="en" href="https://theconceptmethod.com/privacy.html">
+<link rel="alternate" hreflang="pt-BR" href="https://theconceptmethod.com/pt/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://theconceptmethod.com/privacy.html">
+<link rel="icon" href="https://theconceptmethod.com/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="https://theconceptmethod.com/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://theconceptmethod.com/favicon-192.png">
+<link rel="apple-touch-icon" href="https://theconceptmethod.com/apple-touch-icon.png">
+<link rel="stylesheet" href="/page-stack.css?v=1">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="/pt/index.html">
+    <svg role="img" aria-label="Concept" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+      <path d="M 340.95 251.30 A 150 150 0 1 1 340.95 148.70" stroke="#E7E8EA" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <circle cx="200" cy="200" r="11" fill="#E7E8EA"/>
+      <g class="needle">
+        <polygon points="322.87,113.96 208.03,211.47 191.97,188.53" fill="#B3132B"/>
+        <circle cx="322.87" cy="113.96" r="7" fill="#B3132B"/>
+      </g>
+    </svg>
+    <span class="wordmark">CONCEPT</span>
+  </a>
+  <div class="nav-right">
+    <a class="cta" href="/pt/index.html#contact">Agendar a conversa</a>
+  </div>
+</nav>
+<nav class="page-stack" aria-label="Pages">
+  <div class="ps-grp">
+    <a class="ps-link" href="/pt/method.html">Method</a>
+    <a class="ps-link" href="/pt/about.html">About</a>
+    <a class="ps-link" href="/pt/team.html">Time</a>
+    <a class="ps-link" href="/pt/book.html">Books</a>
+  </div>
+  <div class="ps-grp">
+    <a class="ps-link" href="https://lessons.theconceptmethod.com">Students</a>
+    <a class="ps-link" href="https://lessons.theconceptmethod.com/teaching#teacher">Teachers</a>
+  </div>
+</nav>
+
+<main class="bg-white">
+<article class="notice">
+
+<p class="kicker">PRIVACIDADE</p>
+<h1>Aviso de privacidade</h1>
+<p class="date">Última atualização: [data da publicação]</p>
+<p><a href="/privacy.html" lang="en" hreflang="en">Read in English</a></p>
+
+<p>Este aviso explica quais dados pessoais a The Concept Method coleta, por que coleta, quem os recebe e por quanto tempo os guarda. Ele vale para quatro serviços:</p>
+<ul>
+  <li>o site <strong>theconceptmethod.com</strong>, com os livros;</li>
+  <li>o <strong>Concept Lessons</strong>, em lessons.theconceptmethod.com;</li>
+  <li>o aplicativo <strong>Concept Coach</strong>, em coach.theconceptmethod.com;</li>
+  <li>as suas mensagens com a Concept no <strong>WhatsApp</strong>.</li>
+</ul>
+<p>Ele segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709 de 2018). Para quem está na União Europeia, segue também o Regulamento Geral sobre a Proteção de Dados (GDPR).</p>
+
+<nav class="toc" aria-label="Sections">
+  <ol>
+    <li><a href="#who">Quem somos</a></li>
+    <li><a href="#collect">O que coletamos</a></li>
+    <li><a href="#why">Por que usamos os dados e a base legal</a></li>
+    <li><a href="#receive">Quem recebe os dados</a></li>
+    <li><a href="#inside">Quem pode ver os dados na Concept</a></li>
+    <li><a href="#keep">Por quanto tempo guardamos</a></li>
+    <li><a href="#rights">Seus direitos</a></li>
+    <li><a href="#complain">Como reclamar</a></li>
+    <li><a href="#storage">Cookies e armazenamento no seu aparelho</a></li>
+    <li><a href="#changes">Mudanças neste aviso</a></li>
+  </ol>
+</nav>
+
+<h2 id="who">1. Quem somos</h2>
+<p>A controladora dos dados é a <strong>MYF Educação e Tecnologia Ltda</strong>, empresa registrada no Brasil, com o nome fantasia The Concept Method. CNPJ: 70.940.312/0001-60.</p>
+<p>Endereço: Av. Ernani do Amaral Peixoto, 300, Sala 505, Centro, Niterói, RJ, 24020-076, Brasil.</p>
+<p>Alguns clientes na Itália ainda têm contrato com <strong>Gigollotti Netto Pedro</strong>, profissional autônomo registrado na Itália, partita IVA 10175100964, Vicolo del Cedro 6, 00153 Roma. Para essas aulas, ele continua sendo o controlador dos dados até o contrato passar para a empresa brasileira.</p>
+<p>E-mail: <a href="mailto:contact@theconceptmethod.com">contact@theconceptmethod.com</a>. Escreva para este endereço se tiver qualquer dúvida sobre este aviso ou sobre os seus dados. É o nosso canal de contato para proteção de dados.</p>
+
+<h2 id="collect">2. O que coletamos</h2>
+
+<h3>2.1 No site</h3>
+<ul>
+  <li>O site tem um formulário, "Talk to us." Ele envia seu nome, seu e-mail, sua empresa, se você informar, e sua mensagem para contact@theconceptmethod.com pelo Resend, nosso serviço de e-mail. Para evitar abuso, ele conta as mensagens por endereço IP durante uma hora. O site não guarda nada. Não tem ferramenta de análise de visitas nem código de publicidade.</li>
+  <li>O GitHub Pages hospeda o site, e as fontes vêm do Google Fonts. Seu navegador se conecta aos dois, então eles recebem seu endereço IP e informações sobre o navegador.</li>
+  <li>Uma página de livro bloqueada pergunta ao Concept Lessons se o seu navegador já está conectado. Se você escolher "Enter with my email," vai para a página de entrada do Concept Lessons e digita o e-mail lá, não no site.</li>
+  <li>Suas respostas nos exercícios dos livros não são enviadas a lugar nenhum e não são salvas.</li>
+  <li>Se você escrever para contact@theconceptmethod.com, a mensagem fica guardada na nossa conta de e-mail.</li>
+</ul>
+
+<h3>2.2 No Concept Lessons</h3>
+<p><strong>Seu cadastro</strong></p>
+<ul>
+  <li>Seu nome, e-mail, nível, professor e turma. Se uma empresa paga suas aulas, o nome dessa empresa.</li>
+  <li>O que você nos contou ao entrar: seu cargo, sua área, para que precisa do inglês, onde tem dificuldade, para quem escreve e um texto curto sobre você, de até 800 caracteres.</li>
+  <li>As anotações do seu professor sobre você e sobre as aulas, e o diário da turma.</li>
+</ul>
+<p><strong>Seu trabalho</strong></p>
+<ul>
+  <li>Cada resposta que você dá em uma lição, com as tentativas, os resultados e o tempo gasto.</li>
+  <li>O que você digita em um campo de resposta. O texto vai para o servidor alguns segundos depois que você para de digitar, antes de você apertar "Check," para que o professor acompanhe o seu trabalho em aula.</li>
+  <li>Suas gravações nas tarefas orais, de até 8 MB cada.</li>
+  <li>A tarefa pessoal escrita para você ("In your words").</li>
+  <li>Suas frases no quadro da turma. Uma resposta errada sua pode ser usada em uma linha "Correct it."</li>
+  <li>Suas revisões, as respostas que o professor aceitou e quantas correções escritas você usou por dia.</li>
+</ul>
+<p><strong>Suas aulas e a cobrança</strong></p>
+<ul>
+  <li>Os horários das suas aulas, lidos do nosso calendário: seu nome como está no calendário, seu e-mail como convidado, o horário de início, a duração e se a aula foi dada, remarcada ou cancelada, com a antecedência do aviso.</li>
+  <li>Relatórios das suas horas, com trechos do diário escolhidos pelo professor, quando um relatório é enviado a você ou à empresa que paga.</li>
+  <li>Para um cliente empresa: o nome da empresa, o endereço para relatórios, os contratos e as horas compradas.</li>
+  <li>Para um cliente no Brasil: seu CPF ou o CNPJ da sua empresa, seu endereço, o contrato assinado, os pagamentos e as notas fiscais.</li>
+</ul>
+<p><strong>Entrada na conta</strong></p>
+<ul>
+  <li>Uma chave para cada navegador em que você entra.</li>
+  <li>Links de convite, e links e códigos de entrada enviados por e-mail, com o seu endereço de e-mail.</li>
+  <li>O endereço IP de cada tentativa de entrada, para limitar o número de tentativas.</li>
+</ul>
+<p><strong>Se você foi convidado para testar o Coach:</strong> seu nome, seu e-mail, as datas do teste e o que você nos contou ao entrar.</p>
+
+<h3>2.3 No aplicativo Concept Coach</h3>
+<p>O aplicativo não guarda seu nome nem seu e-mail. Ele reconhece você pela chave que o Concept Lessons fornece. Quando mostra seu nome, pede ao Concept Lessons e não o guarda.</p>
+<ul>
+  <li>Cada conversa com um coach: sua pergunta como você digitou, a resposta, a tela, o livro e a unidade em que você estava, e quanto a resposta custou.</li>
+  <li>Seu resultado em cada exercício de prática.</li>
+  <li>"Write it now": a frase original, sua resposta anterior, sua nova tentativa e o comentário do coach.</li>
+  <li>Seu resultado no "Find my level": um livro para começar e duas ou três linhas que explicam a escolha. Não há nota.</li>
+  <li>Quais unidades você abriu, e quando.</li>
+  <li>Os problemas que você relata, com as suas palavras, a tela e a versão do aplicativo.</li>
+  <li>Seu "Notebook": as palavras que você salvou, as datas de revisão e as palavras que você consultou.</li>
+  <li>Suas opções de lembrete e o endereço que o seu celular dá ao aplicativo para as notificações.</li>
+  <li>Seu aniversário, se você informar: só o dia e o mês. O aplicativo nunca pergunta o ano.</li>
+  <li>Quais expressões do dia foram mostradas a você.</li>
+  <li>Sua permissão para enviar suas palavras aos serviços da seção 4, e qual versão do texto você aceitou.</li>
+  <li>Tentativas de entrada: o e-mail digitado e o seu endereço IP.</li>
+</ul>
+<p><strong>Sua voz.</strong> Quando você segura o botão do microfone, a gravação é enviada à ElevenLabs para virar texto. O aplicativo não guarda a gravação.</p>
+<p>O aplicativo não coleta identificador de publicidade, localização, contatos nem fotos. Não tem ferramenta de análise de uso.</p>
+<p>Desde 16 de outubro de 2026, o aplicativo não envia nenhuma palavra nem gravação sua aos serviços da seção 4 antes de você dar permissão no próprio aplicativo.</p>
+
+<h3>2.4 No WhatsApp</h3>
+<ul>
+  <li>Quando você nos escreve no WhatsApp, recebemos seu número de telefone, o nome do seu perfil e o que você envia: texto, áudios e arquivos.</li>
+  <li>Pedro Gigollotti lê e responde essas mensagens no aplicativo WhatsApp Business.</li>
+  <li>Se você cancela ou remarca uma aula pelo WhatsApp, guardamos a mensagem e o horário do envio, porque o contrato conta a antecedência a partir desse horário.</li>
+  <li>Estamos preparando um menu automático para este número. Quando ele responder a você, vai guardar um código criado a partir do seu número, o idioma que você escolheu e o horário da sua última mensagem. Ele não guarda seu número, seu nome nem suas mensagens. Se você é aluno ou cliente, um código do mesmo tipo pode entrar em uma lista, para que o menu não responda e o próprio Pedro atenda você.</li>
+</ul>
+
+<h2 id="why">3. Por que usamos os dados e a base legal</h2>
+<div class="rows">
+  <div class="row head"><div>Finalidade</div><div>Base legal</div></div>
+  <div class="row"><div class="k">Dar o curso: as aulas, seu registro, os comentários do professor, as revisões e o aplicativo Coach</div><div class="w">Contrato, GDPR, artigo 6(1)(b).</div></div>
+  <div class="row"><div class="k">Comentários de um modelo de linguagem sobre suas respostas nas lições</div><div class="w">Contrato, artigo 6(1)(b).</div></div>
+  <div class="row"><div class="k">Horários das aulas, a regra de aviso para cancelamento e a cobrança</div><div class="w">Contrato, artigo 6(1)(b).</div></div>
+  <div class="row"><div class="k">As respostas dos coaches, geradas por um modelo de linguagem no Coach, que antes pede sua permissão</div><div class="w">Consentimento, artigo 6(1)(a).</div></div>
+  <div class="row"><div class="k">Transformar sua voz gravada em texto no Coach</div><div class="w">Consentimento, artigo 6(1)(a).</div></div>
+  <div class="row"><div class="k">Lembretes e a mensagem de aniversário, que você mesmo ativa</div><div class="w">Consentimento, artigo 6(1)(a).</div></div>
+  <div class="row"><div class="k">Permitir a sua entrada e limitar as tentativas</div><div class="w">Legítimo interesse em manter as contas seguras, artigo 6(1)(f).</div></div>
+  <div class="row"><div class="k">Backups todas as noites, para que o serviço possa ser restaurado</div><div class="w">Legítimo interesse, artigo 6(1)(f).</div></div>
+  <div class="row"><div class="k">Responder a uma mensagem enviada pelo formulário "Talk to us"</div><div class="w">Providências que você pede antes de um contrato, artigo 6(1)(b).</div></div>
+  <div class="row"><div class="k">Responder a você no WhatsApp sobre aulas que você tem ou quer ter</div><div class="w">Contrato, ou providências que você pede antes de um contrato, artigo 6(1)(b).</div></div>
+  <div class="row"><div class="k">Hospedar o site e carregar as fontes</div><div class="w">Legítimo interesse, artigo 6(1)(f).</div></div>
+  <div class="row"><div class="k">Um e-mail sobre o Coach, no dia seguinte ao convite para o aplicativo</div><div class="w">Legítimo interesse, artigo 6(1)(f). Você pode cancelar o recebimento com um clique.</div></div>
+  <div class="row"><div class="k">Relatórios das suas horas para a empresa que paga suas aulas</div><div class="w">Legítimo interesse dessa empresa no treinamento que ela paga, artigo 6(1)(f). É por este aviso que informamos você sobre esses relatórios.</div></div>
+  <div class="row"><div class="k">Guardar os registros de cobrança</div><div class="w">Obrigação legal, artigo 6(1)(c).</div></div>
+</div>
+<p>Para quem está no Brasil, as mesmas bases estão no artigo 7º da LGPD: contrato (inciso V), consentimento (inciso I), obrigação legal (inciso II) e legítimo interesse (inciso IX).</p>
+<p>A Concept não vende seus dados. Não os usamos para publicidade.</p>
+<p>Nenhuma decisão com efeito jurídico ou igualmente importante para você é tomada de forma automática. O "Find my level" sugere um livro para começar, e nada mais.</p>
+<p>Não escreva dados de saúde, dinheiro ou identidade nas suas respostas. Os exercícios não precisam deles.</p>
+
+<h2 id="receive">4. Quem recebe os dados</h2>
+<p>Estas empresas tratam dados para nós. Três seguem os próprios termos: o GitHub, que hospeda o site, o Google Fonts e o WhatsApp. Cada empresa recebe só o que precisa para o seu trabalho.</p>
+<div class="rows where">
+  <div class="row three head"><div>Empresa</div><div>O que recebe, e por quê</div><div>Onde</div></div>
+
+  <div class="row three"><div class="k">Cloudflare</div>
+    <div class="v"><p>Hospeda o Concept Lessons e o Coach. Guarda os bancos de dados dos dois, suas gravações das lições e os arquivos do aplicativo.</p></div>
+    <div class="w">Cloudflare, Inc., Estados Unidos. Os dois bancos de dados ficam na Europa Ocidental. Não há garantia de que suas gravações fiquem na União Europeia. As transferências se apoiam no EU-U.S. Data Privacy Framework e nas cláusulas contratuais padrão da União Europeia.</div></div>
+
+  <div class="row three"><div class="k">Anthropic</div>
+    <div class="v">
+      <p>Fornece o modelo de linguagem (Claude) que escreve as respostas dos coaches e corrige respostas escritas.</p>
+      <p>Coach: sua pergunta como você digitou, o que você nos contou ao entrar, seu nível, a tela em que está, o texto da unidade aberta e suas mensagens recentes naquela conversa.</p>
+      <p>Lessons: sua resposta escrita, com a pergunta e a resposta modelo, para uma correção escrita. Para a tarefa pessoal, o que você nos contou ao entrar, algumas anotações de aula do professor e as respostas que você errou. Para uma nota no quadro, a frase do quadro. Seu nome não é enviado.</p>
+      <p>A Anthropic apaga esses dados em até 30 dias e não os usa para treinar seus modelos. Só guarda por mais tempo se os sistemas de segurança dela sinalizarem o conteúdo ou se a lei exigir.</p>
+    </div>
+    <div class="w">Anthropic Ireland, Limited. Os dados podem ser tratados nos Estados Unidos, com as cláusulas contratuais padrão da União Europeia.</div></div>
+
+  <div class="row three"><div class="k">ElevenLabs</div>
+    <div class="v">
+      <p>Dá voz aos coaches. Para isso, recebe textos escritos para a lição ou para o aplicativo. Uma palavra no quadro pode ser uma palavra que você usou, mas a ElevenLabs nunca recebe suas frases para esse fim.</p>
+      <p>No Coach, também transforma sua gravação em texto enquanto você segura o botão do microfone.</p>
+      <p>A ElevenLabs pode guardar sua gravação e o texto conforme a política dela. Ela não publicou por quanto tempo os guarda.</p>
+      <p>Em 16 de outubro de 2026, desligamos a opção da conta que permite à ElevenLabs usar nossos dados para melhorar os modelos dela. A ElevenLabs ainda não nos confirmou se essa opção vale para as gravações enviadas pelo aplicativo.</p>
+    </div>
+    <div class="w">Estados Unidos. Coberto pelas cláusulas contratuais padrão no acordo de tratamento de dados da ElevenLabs.</div></div>
+
+  <div class="row three"><div class="k">Microsoft Azure</div>
+    <div class="v">
+      <p>A análise de pronúncia com o Murillo está em fase de teste.</p>
+      <p>Quando você a usa, a gravação de uma frase de treino vai para o serviço de fala da Microsoft. O serviço analisa a gravação na memória e não a guarda. Nosso código nunca ativa o registro de áudio da Microsoft. A Microsoft não usa dados de clientes para melhorar seus modelos de fala.</p>
+    </div>
+    <div class="w">Região North Europe (Irlanda, União Europeia).</div></div>
+
+  <div class="row three"><div class="k">Resend</div>
+    <div class="v"><p>Envia os e-mails do Concept Lessons: convites, links e códigos de entrada, avisos de revisão, convites para o aplicativo e relatórios. Também entrega as mensagens do formulário "Talk to us" do site. Recebe seu e-mail, seu nome e o conteúdo da mensagem.</p></div>
+    <div class="w">Plus Five Five, Inc. (Resend), Estados Unidos. As transferências se apoiam no EU-U.S. Data Privacy Framework e nas cláusulas contratuais padrão da União Europeia.</div></div>
+
+  <div class="row three"><div class="k">MailerLite</div>
+    <div class="v"><p>Envia um e-mail sobre o Coach, no dia seguinte ao convite para o aplicativo. Recebe seu e-mail e seu primeiro nome. Não é usado para professores nem para contas de teste.</p></div>
+    <div class="w">MailerLite, Inc., Estados Unidos. Guarda os dados na União Europeia. Qualquer acesso a partir dos Estados Unidos se apoia nas cláusulas contratuais padrão da União Europeia e no EU-U.S. Data Privacy Framework.</div></div>
+
+  <div class="row three"><div class="k">Google</div>
+    <div class="v">
+      <p>O Google Workspace guarda nosso e-mail (contact@theconceptmethod.com) e nosso calendário de aulas, com seu nome, seu e-mail como convidado e os horários das suas aulas.</p>
+      <p>O Google Drive guarda os backups de cada noite, criptografados (veja a seção 6).</p>
+    </div>
+    <div class="w">Os dados podem ser tratados em qualquer país onde o Google tenha instalações. As transferências para os Estados Unidos se apoiam no EU-U.S. Data Privacy Framework e, se ele não valer, nas cláusulas contratuais padrão da União Europeia.</div></div>
+
+  <div class="row three"><div class="k">Google Fonts</div>
+    <div class="v"><p>Fornece as fontes do site e de algumas páginas do Concept Lessons, conforme os termos do próprio Google. Cada pedido envia ao Google seu endereço IP, o endereço (URL) do arquivo pedido e a identificação do seu navegador. O Google Fonts não usa cookies.</p></div>
+    <div class="w">Google LLC, Estados Unidos, certificado no EU-U.S. Data Privacy Framework.</div></div>
+
+  <div class="row three"><div class="k">GitHub</div>
+    <div class="v">
+      <p>Hospeda o site como fornecedor independente, com a própria declaração de privacidade. Recebe seu endereço IP e informações sobre o navegador.</p>
+      <p>Também executa o código privado que monta as lições. Recebe a orientação que o professor escreve para uma lição.</p>
+    </div>
+    <div class="w">GitHub, Inc., Estados Unidos. As transferências se apoiam no EU-U.S. Data Privacy Framework e nas cláusulas contratuais padrão da União Europeia.</div></div>
+
+  <div class="row three"><div class="k">WhatsApp</div>
+    <div class="v"><p>Transporta as mensagens entre você e a Concept, conforme os termos e a política de privacidade do próprio WhatsApp. Recebe seu número de telefone, o nome do seu perfil e informações sobre as mensagens.</p></div>
+    <div class="w">WhatsApp LLC, Estados Unidos. Na região europeia, WhatsApp Ireland Limited.</div></div>
+
+  <div class="row three"><div class="k">Nosso contador, nosso banco e os órgãos de arrecadação</div>
+    <div class="v"><p>Para um cliente no Brasil, recebem o que a nota fiscal e o pagamento exigem: seu nome, seu CPF ou CNPJ, seu endereço e o valor.</p></div>
+    <div class="w">Brasil.</div></div>
+
+  <div class="row three"><div class="k">O serviço de notificações do seu celular</div>
+    <div class="v"><p>Se você ativa os lembretes, eles são entregues pelo serviço de notificações do seu celular ou navegador (por exemplo, Apple ou Google). Ele recebe o endereço de notificação do celular e a expressão do dia, criptografada para que o serviço não possa ler. Não recebe mais nada sobre você.</p></div>
+    <div class="w">O fabricante do seu celular ou navegador.</div></div>
+</div>
+<p><strong>Se você está no Brasil,</strong> a maioria dessas empresas guarda seus dados fora do país, principalmente nos Estados Unidos e na União Europeia. Enviamos os dados para lá porque precisamos disso para dar as aulas e o aplicativo previstos no seu contrato, ou porque a lei exige (LGPD, artigo 33, inciso IX).</p>
+<p>Quando você consulta a origem de uma palavra no Coach, nosso servidor procura a palavra no Wiktionary. Só a palavra é enviada.</p>
+
+<h2 id="inside">5. Quem pode ver os dados na Concept</h2>
+<ul>
+  <li><strong>Você</strong> vê as páginas das suas lições, seu registro, seu quadro, suas anotações, sua tarefa pessoal e suas revisões.</li>
+  <li><strong>Seu professor</strong> vê seu cadastro, suas respostas (inclusive o que você digita antes de apertar "Check"), suas gravações, seu quadro, as anotações, o diário e seus relatórios.</li>
+  <li><strong>Do Coach, seu professor recebe duas coisas.</strong> A primeira é um "Register Check," enviado só quando você escolhe compartilhar. Ele traz o texto que você verificou (até 2.000 caracteres), a tela e o leitor que você escolheu. A frase ao lado do botão diz que o professor vai ver. A segunda é uma tentativa escrita no "Write it now," com a frase original e o comentário do coach.</li>
+  <li><strong>Uma pergunta que você faz no painel do Coach nunca é enviada ao seu professor.</strong></li>
+  <li>Se você muda de professor, seu histórico vai junto para o novo professor.</li>
+  <li><strong>O diretor</strong> (Pedro Gigollotti, que dirige a The Concept Method) pode ver o registro de todos os alunos. Ele também é o dono das contas que guardam os bancos de dados e pode abri-los para manter o serviço funcionando.</li>
+  <li><strong>Se você é cliente individual</strong>, o diretor vê com que frequência você usa cada parte do Coach, quanto tempo as respostas levam e quanto custam. Essas contagens nunca incluem suas palavras. Se você está testando o aplicativo, o que você envia em "Send feedback" chega a ele com o nome da tela.</li>
+  <li><strong>Uma empresa que paga suas aulas</strong> não tem acesso nem página. Seu professor ou o diretor pode enviar por e-mail um relatório ao contato da empresa: seu nome, suas horas e trechos do diário escolhidos por eles. Isso nunca é feito com clientes individuais.</li>
+</ul>
+
+<h2 id="keep">6. Por quanto tempo guardamos</h2>
+<div class="rows">
+  <div class="row head"><div>Dados</div><div>Por quanto tempo</div></div>
+
+  <div class="row"><div class="k">Site</div><div class="v"><p>Não guardamos nada. O GitHub e o Google guardam dados de conexão conforme as políticas deles.</p></div></div>
+
+  <div class="row"><div class="k">Lessons: seu cadastro e seu trabalho (seção 2.2)</div><div class="v"><p>Enquanto você for nosso aluno. Se você ficar 24 meses sem aula, a Concept apaga seu registro.</p><p>Quando o professor ou o diretor remove você, apagamos seu cadastro, suas respostas, seus rascunhos, suas gravações, suas tarefas pessoais, as anotações do professor, seu diário, seu quadro, suas revisões, suas chaves e códigos de entrada e todos os eventos sobre você.</p></div></div>
+
+  <div class="row"><div class="k">Lessons: os "Register Checks" e as tentativas do "Write it now" que o professor recebeu, e as contagens de uso do Coach</div><div class="v"><p>24 meses a partir do dia em que foram escritos. Uma rotina diária os apaga. Também são apagados quando você é removido.</p></div></div>
+
+  <div class="row"><div class="k">Lessons: os horários das suas aulas, os relatórios já enviados, os contratos e os dados da empresa</div><div class="v"><p>Guardados por 10 anos depois da sua remoção. Nos contratos com a empresa brasileira, é o prazo geral de prescrição do Código Civil (artigo 205). Nos contratos com o profissional autônomo na Itália, é o prazo que a lei italiana exige para registros contábeis.</p></div></div>
+
+  <div class="row"><div class="k">WhatsApp: mensagens sobre suas aulas, seu contrato ou seus pagamentos</div><div class="v"><p>Guardadas pelo mesmo tempo que o contrato a que se referem, como na linha acima.</p></div></div>
+  <div class="row"><div class="k">WhatsApp: outras mensagens</div><div class="v"><p>Apagamos a conversa quando se completam 24 meses da sua última mensagem.</p></div></div>
+  <div class="row"><div class="k">WhatsApp: o que o menu automático guarda</div><div class="v"><p>30 dias depois da sua última mensagem, e então é apagado. O código de um aluno fica na lista descrita na seção 2.4 enquanto ele estiver conosco.</p></div></div>
+  <div class="row"><div class="k">Lessons: endereços IP das tentativas de entrada, e links e códigos de entrada enviados por e-mail</div><div class="v"><p>Apagados depois de 30 dias.</p></div></div>
+
+  <div class="row"><div class="k">Lessons: um convite de teste (nome, e-mail, datas)</div><div class="v"><p>Apagado 12 meses depois do convite.</p></div></div>
+
+  <div class="row"><div class="k">Coach: suas conversas com os coaches, resultados dos exercícios, "Write it now," "Find my level," unidades abertas e relatos de problemas</div><div class="v"><p>24 meses (720 dias) a partir do dia em que cada um foi escrito, e então são apagados.</p></div></div>
+
+  <div class="row"><div class="k">Coach: seu "Notebook," seu aniversário e as expressões mostradas a você</div><div class="v"><p>24 meses (720 dias) a partir da última alteração, e então são apagados.</p></div></div>
+
+  <div class="row"><div class="k">Coach: suas opções de lembrete</div><div class="v"><p>Até você desligar os lembretes ou apagar sua conta. Se você não usar o aplicativo por 24 meses, a Concept as apaga.</p></div></div>
+
+  <div class="row"><div class="k">Coach: o registro da sua permissão e o registro de que você usa o aplicativo</div><div class="v"><p>Até você apagar sua conta. Se você não usar o aplicativo por 24 meses, a Concept os apaga. Se você voltar depois disso, o aplicativo pede sua permissão de novo.</p></div></div>
+
+  <div class="row"><div class="k">Coach: tentativas de entrada (e-mail e endereço IP)</div><div class="v"><p>24 horas.</p></div></div>
+
+  <div class="row"><div class="k">Coach: o arquivo compartilhado de respostas</div><div class="v"><p>365 dias. Ele guarda perguntas e respostas, para que a mesma pergunta não precise ser respondida duas vezes. Nada nele diz quem perguntou, então não pode ser ligado a você nem apagado com a sua conta.</p></div></div>
+
+  <div class="row"><div class="k">Backups</div><div class="v"><p>Toda noite exportamos os bancos de dados do Lessons e do Coach, criptografamos a cópia e a salvamos no Google Drive da Concept. As cópias são apagadas quando completam 8 dias.</p><p>Os dados que apagamos continuam nos backups por até 8 dias.</p><p>Suas gravações das lições não estão nos backups.</p></div></div>
+</div>
+<p>As empresas da seção 4 guardam dados conforme as regras delas, como descrito lá.</p>
+
+<h2 id="rights">7. Seus direitos</h2>
+<p>Você tem o direito de:</p>
+<ul>
+  <li>receber uma cópia dos dados que temos sobre você;</li>
+  <li>corrigir dados errados;</li>
+  <li>pedir que seus dados sejam apagados;</li>
+  <li>limitar o uso dos dados;</li>
+  <li>se opor a um uso baseado em legítimo interesse;</li>
+  <li>receber os dados que você nos deu em um formato que um computador possa ler, e enviá-los a outra pessoa ou empresa;</li>
+  <li>retirar seu consentimento a qualquer momento, quando o uso depende dele. Isso não muda o que foi feito antes.</li>
+</ul>
+<p>Se você está no Brasil, a LGPD também dá a você o direito de confirmar que usamos seus dados, de saber com quem os compartilhamos, de pedir que dados desnecessários sejam anonimizados, bloqueados ou apagados, e de saber o que acontece se você negar o consentimento.</p>
+<p><strong>Como usar seus direitos.</strong> Escreva para <a href="mailto:contact@theconceptmethod.com">contact@theconceptmethod.com</a>. Se você está no Brasil, respondemos a um pedido de acesso em até 15 dias. Nos outros casos, respondemos em até um mês. Se o pedido for complexo, podemos levar mais dois meses, e avisamos você no primeiro mês.</p>
+<p><strong>Uma cópia dos seus dados.</strong> Ainda não há um botão para baixar. Quando você pede, preparamos a cópia à mão, a partir dos nossos bancos de dados, e a enviamos a você.</p>
+<p><strong>Apagar seus dados do Coach.</strong> No aplicativo, abra o menu e escolha "Delete my account." O aplicativo lista o que tem sobre você, pede que você confirme duas vezes, apaga tudo na hora e mostra o que apagou. Também limpa a cópia do aplicativo no seu celular e o seu endereço de notificação.</p>
+<p>Isso não apaga seu cadastro no Concept Lessons. Para apagá-lo, escreva para nós. Quando removemos você, apagamos o que está na seção 6. Guardamos os horários das aulas, os relatórios já enviados e os contratos, porque a cobrança precisa deles.</p>
+<p>Nos dois casos, os backups guardam os dados por até 8 dias (seção 6).</p>
+
+<h2 id="complain">8. Como reclamar</h2>
+<p>Se você não ficar satisfeito com a nossa resposta, pode reclamar a uma autoridade de proteção de dados. No Brasil, é a <strong>ANPD</strong>, a autoridade nacional de proteção de dados, <a href="https://www.gov.br/anpd" rel="noopener">www.gov.br/anpd</a>. Na Itália, é o <strong>Garante per la protezione dei dati personali</strong>, Piazza Venezia 11, 00187 Roma, <a href="https://www.garanteprivacy.it" rel="noopener">www.garanteprivacy.it</a>.</p>
+<p>Você também pode reclamar à autoridade do país da União Europeia onde mora ou trabalha, ou onde acha que o problema aconteceu.</p>
+
+<h2 id="storage">9. Cookies e armazenamento no seu aparelho</h2>
+<p>Usamos cookies só para manter você conectado. Não usamos cookies para análise de visitas nem para publicidade.</p>
+<div class="rows">
+  <div class="row"><div class="k">concept_key</div><div class="v"><p>Mantém você conectado no Concept Lessons, no Coach e nos livros. Dura um ano (uma hora em uma sessão de demonstração).</p></div></div>
+  <div class="row"><div class="k">concept_alt</div><div class="v"><p>Uma segunda chave de entrada, para um professor que também é aluno. Dura um ano.</p></div></div>
+  <div class="row"><div class="k">concept_view</div><div class="v"><p>Concept Lessons, só para o diretor: lembra a opção "view all" por um ano.</p></div></div>
+  <div class="row"><div class="k">cc_unlocked</div><div class="v"><p>O Coach: lembra que você passou pela entrada. Dura um dia.</p></div></div>
+  <div class="row"><div class="k">cc_preview</div><div class="v"><p>O Coach: usado só com um link de prévia. Termina quando o link termina.</p></div></div>
+</div>
+<p>Seu navegador também guarda alguns dados no armazenamento dele:</p>
+<ul>
+  <li><strong>Concept Lessons:</strong> uma cópia do seu registro de aulas, as respostas que você ainda não verificou, as respostas à espera de envio e pequenas marcas, como uma etapa concluída ou a posição do quadro.</li>
+  <li><strong>O Coach:</strong> uma cópia do seu "Notebook," sua conversa com o coach, suas escolhas (como o leitor e se o som está ligado), seu histórico de consultas e pequenas marcas do que você já viu. "Delete my account" apaga tudo isso.</li>
+  <li><strong>O site:</strong> o idioma que você escolheu na barra (concept_lang), uma marca de que os livros estão abertos neste aparelho (cm_access, cm_pv_access) e uma marca de que você fechou a mensagem de privacidade (cm_privacy, cm_privacy_seen, cm_pv_privacy_seen).</li>
+</ul>
+<p>Você pode apagar esses dados a qualquer momento nas configurações do navegador. Depois, vai precisar entrar de novo.</p>
+
+<h2 id="changes">10. Mudanças neste aviso</h2>
+<p>Quando muda o que coletamos, quem recebe ou por quanto tempo guardamos, atualizamos este aviso e a data no início.</p>
+<p>Última atualização: [data da publicação].</p>
+
+</article>
+</main>
+
+<footer class="bg-black">
+  <div class="wrap">
+    <div class="footrow">
+      <div class="fl">
+        <svg role="img" aria-label="Concept" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+      <path d="M 340.95 251.30 A 150 150 0 1 1 340.95 148.70" stroke="#E7E8EA" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <circle cx="200" cy="200" r="11" fill="#E7E8EA"/>
+      <g class="needle">
+        <polygon points="322.87,113.96 208.03,211.47 191.97,188.53" fill="#B3132B"/>
+        <circle cx="322.87" cy="113.96" r="7" fill="#B3132B"/>
+      </g>
+    </svg>
+        <span>CONCEPT · SÃO PAULO · MILÃO · ROMA · ONLINE</span>
+      </div>
+      <div>© 2026 Concept. Todos os direitos reservados. · <a href="/pt/privacy.html" aria-current="page">Privacidade</a></div>
+    </div>
+    <div class="follow-us"><span class="follow-label">Follow us</span>
+      <a href="https://www.instagram.com/theconceptmethod" target="_blank" rel="noopener" aria-label="Instagram"><img src="/assets/social/instagram.png" width="30" height="30" alt="Instagram" loading="lazy" decoding="async"></a>
+      <a href="https://www.facebook.com/theconceptmethod" target="_blank" rel="noopener" aria-label="Facebook"><img src="/assets/social/facebook.png" width="30" height="30" alt="Facebook" loading="lazy" decoding="async"></a>
+      <a href="https://www.tiktok.com/@theconceptmethod" target="_blank" rel="noopener" aria-label="TikTok"><img src="/assets/social/tiktok.png" width="30" height="30" alt="TikTok" loading="lazy" decoding="async"></a>
+      <a href="https://www.linkedin.com/company/theconceptmethod/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/assets/social/linkedin.png" width="30" height="25" alt="LinkedIn" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="footer-company" style="margin-top:14px;color:#7E838C;font-size:12px;line-height:1.7;letter-spacing:0;text-transform:none">
+      <div>MYF Educação e Tecnologia Ltda · <span style="white-space:nowrap">CNPJ 70.940.312/0001-60</span></div>
+      <div>Av. Ernani do Amaral Peixoto, 300, Sala 505, Niterói, RJ, Brasil</div>
+      <a href="mailto:contact@theconceptmethod.com" style="color:inherit">contact@theconceptmethod.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/page-stack.js?v=1" defer></script>
+</body>
+</html>
