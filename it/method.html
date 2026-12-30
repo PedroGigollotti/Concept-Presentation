@@ -1067,6 +1067,8 @@ function getLang(){
 function applyLang(l){
   lang = l;
   document.documentElement.lang = l;
+  /* the privacy notice exists in English and Portuguese (30 Dec 2026) */
+  var pv = document.querySelector('.footer-legal a'); if(pv) pv.setAttribute('href', l === 'pt' ? '/pt/privacy.html' : '/privacy.html');
   var els = document.querySelectorAll("[data-t]");
   for(var i=0;i<els.length;i++){
     var v = I18N[l][els[i].getAttribute("data-t")];

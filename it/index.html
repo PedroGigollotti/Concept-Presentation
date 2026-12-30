@@ -1989,6 +1989,8 @@ function applyLang(lang){
   currentLang = lang;
   if(window.teamRelabel) setTimeout(window.teamRelabel, 0);
   document.documentElement.lang = lang;
+  /* the privacy notice exists in English and Portuguese (30 Dec 2026) */
+  var pv = document.querySelector('.footer-legal a'); if(pv) pv.setAttribute('href', lang === 'pt' ? '/pt/privacy.html' : '/privacy.html');
   var els = document.querySelectorAll('[data-t]');
   for(var i=0;i<els.length;i++){
     var v = window.I18N[lang][els[i].getAttribute('data-t')];
@@ -2453,7 +2455,7 @@ window.addEventListener('pageshow', function (e) {
     $('talkLMsg').textContent = t('talk_message'); $('talkSend').textContent = busy ? t('talk_sending') : t('talk_send');
     $('talkPriv').textContent = t('talk_privacy'); $('talkClose').textContent = t('talk_close');
     $('talkX').setAttribute('aria-label', t('talk_close'));
-    $('talkPrivLink').setAttribute('href', '/privacy.html'); $('talkPrivLink').textContent = t('talk_privacy_link');
+    $('talkPrivLink').setAttribute('href', currentLang === 'pt' ? '/pt/privacy.html' : '/privacy.html'); $('talkPrivLink').textContent = t('talk_privacy_link');
   }
   window.openTalk = function(){
     opener = document.activeElement;
